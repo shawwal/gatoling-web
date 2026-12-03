@@ -1,13 +1,14 @@
-# Gatoling Docs Template 
+# Gatoling web
 
-This is a template for creating documentation with [Gatoling](https://gatoling.shawwals.com/).
+Website for [Gatoling](https://gatoling.shawwals.com): the waitlist landing page, info pages, and the privacy policy linked from the iOS and Android apps.
 
-## Local Development
+Next.js 16 (App Router) · TypeScript · Tailwind CSS 4 · Supabase (waitlist table) · npm.
 
-First, run `pnpm i` to install the dependencies.
+```bash
+cp .env.example .env   # fill in the Supabase values
+npm install
+npm run dev
+```
 
-Then, run `pnpm dev` to start the development server and visit localhost:3000.
-
-## License
-
-This project is licensed under the MIT License.
+**Do not rename these paths** — the mobile apps and store listings link to them:
+`/privacy-policy`, `/api/instructordata`. `/waitlist` permanently redirects to `/`.

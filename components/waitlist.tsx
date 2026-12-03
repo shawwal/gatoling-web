@@ -1,3 +1,5 @@
+'use client'
+
 import React, { useEffect, useState } from 'react'
 import { createClient, SupabaseClient } from '@supabase/supabase-js'
 import styles from './waitlist.module.css'
@@ -66,11 +68,10 @@ export default function Waitlist() {
   const [burst, setBurst] = useState(0)
 
   // Change the cat's greeting every few seconds
-   useEffect(() => {
+  useEffect(() => {
     const id = setInterval(() => setGreeting((g) => (g + 1) % GREETINGS.length), 2600)
     return () => clearInterval(id)
   }, [])
-
 
   // Load the fonts once, in the browser
   useEffect(() => {
@@ -119,7 +120,6 @@ export default function Waitlist() {
 
   return (
     <section className={styles.page}>
-
       <div className={`${styles.hero} ${celebrating ? styles.celebrating : ''}`}>
         {/* ---------- Sky ---------- */}
         <div className={styles.sun} aria-hidden="true" />

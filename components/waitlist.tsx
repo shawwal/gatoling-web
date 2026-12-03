@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react'
-import Head from 'next/head'
 import { createClient, SupabaseClient } from '@supabase/supabase-js'
 import styles from './waitlist.module.css'
 
@@ -67,9 +66,20 @@ export default function Waitlist() {
   const [burst, setBurst] = useState(0)
 
   // Change the cat's greeting every few seconds
-  useEffect(() => {
+   useEffect(() => {
     const id = setInterval(() => setGreeting((g) => (g + 1) % GREETINGS.length), 2600)
     return () => clearInterval(id)
+  }, [])
+
+
+  // Load the fonts once, in the browser
+  useEffect(() => {
+    if (document.getElementById('waitlist-fonts')) return
+    const link = document.createElement('link')
+    link.id = 'waitlist-fonts'
+    link.rel = 'stylesheet'
+    link.href = FONTS_URL
+    document.head.appendChild(link)
   }, [])
 
   async function handleSubmit(e: React.FormEvent) {
@@ -109,11 +119,6 @@ export default function Waitlist() {
 
   return (
     <section className={styles.page}>
-      <Head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        <link rel="stylesheet" href={FONTS_URL} />
-      </Head>
 
       <div className={`${styles.hero} ${celebrating ? styles.celebrating : ''}`}>
         {/* ---------- Sky ---------- */}

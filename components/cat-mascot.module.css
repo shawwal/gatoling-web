@@ -1,0 +1,283 @@
+.stage {
+  position: relative;
+  width: min(100%, 470px);
+  aspect-ratio: 420 / 400;
+  margin: 0 auto;
+}
+
+.stage::before {
+  content: '';
+  position: absolute;
+  inset: 8% 5% 2%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(122, 188, 255, 0.28) 0%,
+    rgba(122, 188, 255, 0.08) 45%,
+    transparent 70%
+  );
+  filter: blur(12px);
+}
+
+.cat {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 24px 28px rgba(2, 10, 24, 0.34));
+}
+
+.catBob {
+  animation: catBob 4.4s ease-in-out infinite;
+  transform-box: view-box;
+  transform-origin: 210px 350px;
+}
+
+.shadow {
+  animation: shadowPulse 4.4s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.head {
+  animation: headTilt 6.4s ease-in-out infinite;
+  transform-box: view-box;
+  transform-origin: 210px 188px;
+}
+
+.tail {
+  animation: tailWag 2.8s ease-in-out infinite;
+  transform-box: view-box;
+  transform-origin: 292px 294px;
+}
+
+.earLeft {
+  animation: earLeft 4.8s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: bottom right;
+}
+
+.earRight {
+  animation: earRight 5.4s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: bottom left;
+}
+
+.eye {
+  animation: blink 5.2s infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.pawWave {
+  animation: pawWave 3.8s ease-in-out infinite;
+  transform-box: view-box;
+  transform-origin: 286px 280px;
+}
+
+.scarfTail {
+  animation: scarfFlutter 3.2s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: left center;
+}
+
+.chip {
+  position: absolute;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.48rem 0.8rem;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  background: rgba(9, 25, 51, 0.82);
+  box-shadow: 0 10px 24px rgba(2, 10, 24, 0.28);
+  color: #fff8ec;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  backdrop-filter: blur(8px);
+  animation: chipFloat 5s ease-in-out infinite;
+}
+
+.chip::before {
+  content: '';
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 50%;
+  background: #ffcf9f;
+}
+
+.chipOne {
+  top: 6%;
+  left: 0;
+  animation-delay: -0.4s;
+}
+
+.chipTwo {
+  top: 24%;
+  right: -2%;
+  animation-delay: -1.8s;
+}
+
+.chipThree {
+  bottom: 25%;
+  left: -4%;
+  animation-delay: -3.1s;
+}
+
+.chipFour {
+  right: 7%;
+  bottom: 7%;
+  animation-delay: -2.2s;
+}
+
+@keyframes catBob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+@keyframes shadowPulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scaleX(1);
+  }
+  50% {
+    opacity: 0.36;
+    transform: scaleX(0.9);
+  }
+}
+
+@keyframes headTilt {
+  0%,
+  100% {
+    transform: rotate(-1.5deg);
+  }
+  50% {
+    transform: rotate(2.5deg);
+  }
+}
+
+@keyframes tailWag {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(9deg);
+  }
+}
+
+@keyframes earLeft {
+  0%,
+  86%,
+  100% {
+    transform: rotate(0);
+  }
+  90% {
+    transform: rotate(-7deg);
+  }
+  94% {
+    transform: rotate(3deg);
+  }
+}
+
+@keyframes earRight {
+  0%,
+  78%,
+  100% {
+    transform: rotate(0);
+  }
+  82% {
+    transform: rotate(6deg);
+  }
+  86% {
+    transform: rotate(-3deg);
+  }
+}
+
+@keyframes blink {
+  0%,
+  91%,
+  100% {
+    transform: scaleY(1);
+  }
+  94%,
+  96% {
+    transform: scaleY(0.08);
+  }
+}
+
+@keyframes pawWave {
+  0%,
+  60%,
+  100% {
+    transform: rotate(0);
+  }
+  68% {
+    transform: rotate(-12deg);
+  }
+  76% {
+    transform: rotate(8deg);
+  }
+  84% {
+    transform: rotate(-6deg);
+  }
+}
+
+@keyframes scarfFlutter {
+  0%,
+  100% {
+    transform: rotate(-2deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes chipFloat {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-1deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(1.5deg);
+  }
+}
+
+@media (max-width: 640px) {
+  .chip {
+    font-size: 0.68rem;
+    padding: 0.4rem 0.65rem;
+  }
+
+  .chipThree {
+    left: 0;
+  }
+
+  .chipTwo {
+    right: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .catBob,
+  .shadow,
+  .head,
+  .tail,
+  .earLeft,
+  .earRight,
+  .eye,
+  .pawWave,
+  .scarfTail,
+  .chip {
+    animation: none;
+  }
+}

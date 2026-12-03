@@ -1,0 +1,234 @@
+/* Colors picked from the Gatoling cat logo */
+.wrapper {
+  --brown: #6b4226;
+  --tan: #d9a86c;
+  --blue: #5b7fd6;
+  --blue-dark: #4565b8;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 560px;
+  margin: 2rem auto 4rem;
+  padding: 0 1rem;
+}
+
+/* ---------- Cat ---------- */
+
+.catStage {
+  position: relative;
+  width: 220px;
+  height: 260px;
+  display: flex;
+  justify-content: center;
+}
+
+/* Idle: the cat floats up and down and sways a little */
+.catMover {
+  width: 200px;
+  height: 200px;
+  animation: float 3s ease-in-out infinite;
+  transform-origin: 50% 100%;
+  cursor: pointer;
+}
+
+.cat {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+}
+
+/* Hover: a happy wiggle */
+.catMover:hover .cat {
+  animation: wiggle 0.6s ease-in-out;
+}
+
+/* Shadow under the cat grows/shrinks with the float */
+.shadow {
+  position: absolute;
+  bottom: 18px;
+  width: 120px;
+  height: 16px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.18);
+  animation: shadow 3s ease-in-out infinite;
+}
+
+/* After signing up: a big celebration jump, then keeps floating */
+.celebrate {
+  animation: jump 0.9s cubic-bezier(0.3, 1.4, 0.5, 1) 1, float 3s ease-in-out 0.9s infinite;
+}
+
+.shadowCelebrate {
+  animation: shadowJump 0.9s ease-out 1, shadow 3s ease-in-out 0.9s infinite;
+}
+
+/* Little sparkles that burst out around the cat */
+.sparkles {
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  pointer-events: none;
+}
+
+.sparkle {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background: var(--tan);
+  transform: rotate(calc(var(--i) * 45deg)) translateY(0) scale(0);
+  animation: burst 0.9s ease-out forwards;
+}
+
+.sparkle:nth-child(even) {
+  background: var(--blue);
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50%      { transform: translateY(-14px) rotate(2deg); }
+}
+
+@keyframes shadow {
+  0%, 100% { transform: scaleX(1);   opacity: 0.9; }
+  50%      { transform: scaleX(0.8); opacity: 0.5; }
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0); }
+  20%      { transform: rotate(-8deg); }
+  40%      { transform: rotate(7deg); }
+  60%      { transform: rotate(-5deg); }
+  80%      { transform: rotate(3deg); }
+}
+
+@keyframes jump {
+  0%   { transform: translateY(0) scale(1, 1); }
+  15%  { transform: translateY(0) scale(1.1, 0.85); }
+  45%  { transform: translateY(-70px) scale(0.92, 1.1) rotate(-6deg); }
+  70%  { transform: translateY(0) scale(1.08, 0.9); }
+  100% { transform: translateY(0) scale(1, 1); }
+}
+
+@keyframes shadowJump {
+  0%, 100% { transform: scaleX(1);   opacity: 0.9; }
+  45%      { transform: scaleX(0.5); opacity: 0.3; }
+}
+
+@keyframes burst {
+  0%   { transform: rotate(calc(var(--i) * 45deg)) translateY(0) scale(0);       opacity: 1; }
+  60%  { transform: rotate(calc(var(--i) * 45deg)) translateY(-110px) scale(1);   opacity: 1; }
+  100% { transform: rotate(calc(var(--i) * 45deg)) translateY(-130px) scale(0.4); opacity: 0; }
+}
+
+/* Respect people who turn off motion in their system settings */
+@media (prefers-reduced-motion: reduce) {
+  .catMover,
+  .catMover:hover .cat,
+  .celebrate,
+  .shadow,
+  .shadowCelebrate,
+  .sparkle {
+    animation: none;
+  }
+}
+
+/* ---------- Text & form ---------- */
+
+.title {
+  margin: 0.5rem 0 0.5rem;
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.subtitle {
+  margin: 0 0 1.5rem;
+  opacity: 0.75;
+}
+
+.form {
+  display: flex;
+  gap: 0.5rem;
+    width: 100%;
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.75rem 1rem;
+  border: 2px solid rgba(128, 128, 128, 0.35);
+  border-radius: 999px;
+  font-size: 1rem;
+  background: transparent;
+  color: inherit;
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(91, 127, 214, 0.25);
+}
+
+.input[aria-invalid='true'] {
+  border-color: #d64545;
+}
+
+.button {
+  padding: 0.75rem 1.4rem;
+  border: none;
+  border-radius: 999px;
+  background: var(--blue);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s, transform 0.15s;
+}
+
+.button:hover:not(:disabled) {
+  background: var(--blue-dark);
+  transform: translateY(-1px);
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.message {
+  min-height: 1.5rem;
+  margin-top: 1rem;
+  font-weight: 600;
+}
+
+.messageOk {
+  color: var(--blue);
+}
+
+.messageError {
+  color: #d64545;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Phones: stack the input and button */
+@media (max-width: 480px) {
+  .form {
+    flex-direction: column;
+  }
+  .title {
+    font-size: 1.6rem;
+  }
+}

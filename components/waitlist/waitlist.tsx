@@ -13,7 +13,7 @@ const EMAIL_PATTERN = /^[^@\s]+@[^@\s]+\.[^@\s]+$/
 const MESSAGES: Record<Status, string> = {
   idle: '',
   loading: 'Saving…',
-  success: "You're on the list! We'll email you when Gatoling is ready.",
+  success: "You're on the list! We'll email you when the new Gatoling is ready.",
   duplicate: "You're already on the list. See you soon!",
   error: 'Something went wrong. Please try again.',
 }
@@ -102,12 +102,16 @@ export function Waitlist() {
 
         {/* ---------- Text + form ---------- */}
         <div className={styles.heroText}>
+          <p className={styles.badge}>
+            <span aria-hidden="true">🛠️</span> We&apos;re currently rebuilding the app
+          </p>
           <h1 id="waitlist-title" className={styles.title}>
-            Learn <span className={styles.mark}>English</span> with a little travel buddy
+            Speak <span className={styles.mark}>English</span> with confidence, one word at a time
           </h1>
           <p className={styles.subtitle}>
-            Gatoling focuses on one language only, so every lesson goes into everyday British English.
-            Join the waitlist and we&apos;ll let you know when it&apos;s ready.
+            Gatoling helps you learn the English you use every day, with short speaking practice and a little
+            travel buddy cheering you on. We&apos;re currently rebuilding the app. Join the waitlist and we&apos;ll
+            email you as soon as the new version is ready.
           </p>
 
           <div className={styles.formWrap}>
@@ -168,7 +172,7 @@ export function Waitlist() {
                   inputError || status === 'error' ? styles.messageError : styles.messageOk
                 }`}
               >
-                {inputError || MESSAGES[status] || 'One email when we launch. No spam.'}
+                {inputError || MESSAGES[status] || 'One email when the new version launches. No spam.'}
               </p>
             </div>
           </div>

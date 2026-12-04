@@ -7,6 +7,7 @@ export type Streak = {
   current_streak: number;
   longest_streak: number;
   total_days: number;
+  monthly_rewards?: number; // 30-day badges earned (added in migration 003)
   week_start: string; // Monday of this week
   week_days: string[]; // days checked in this week
 };

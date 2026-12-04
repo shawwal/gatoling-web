@@ -16,6 +16,11 @@ create table if not exists public.profiles (
 
 alter table public.profiles enable row level security;
 
+-- Newer Supabase projects do not grant table access automatically
+grant usage on schema public to authenticated;
+grant select on public.profiles to authenticated;
+grant update (full_name, avatar_url, timezone) on public.profiles to authenticated;
+
 drop policy if exists "profiles_select_own" on public.profiles;
 create policy "profiles_select_own"
   on public.profiles for select
@@ -65,6 +70,7 @@ create table if not exists public.daily_checkins (
 );
 
 alter table public.daily_checkins enable row level security;
+grant select on public.daily_checkins to authenticated;
 
 -- User hanya boleh MEMBACA check-in miliknya sendiri.
 -- Sengaja TIDAK ada policy INSERT: check-in hanya lewat fungsi check_in() di bawah,

@@ -6,6 +6,9 @@ import { useEffect, useState } from "react";
 import { getSupabaseAuth } from "@/lib/supabase";
 import { checkInAndLoad, type Learner, type Streak } from "@/lib/streak";
 import { AppHeader } from "@/components/app/app-header";
+import { FriendsCard } from "@/components/dashboard/friends-card";
+import { StreakBar } from "@/components/dashboard/streak-bar";
+import { daysToNextReward, REWARD_EVERY } from "@/lib/levels";
 import { buttonPrimary, buttonSecondary, card } from "@/components/ui/styles";
 
 type Phase = "loading" | "ready" | "error";
@@ -117,6 +120,13 @@ function DashboardContent({ learner, streak }: { learner: Learner; streak: Strea
   });
   const daysThisWeek = week.filter((d) => d.done).length;
 
+  const rewards = streak.monthly_rewards ?? 0;
+  const earnedToday = streak.current_streak > 0 && streak.current_streak % REWARD_EVERY === 0;
+  // Like the level bar: never empty, and full on the day a badge is earned
+  const rewardPercent = earnedToday
+    ? 100
+    : Math.max(12, Math.round(((streak.current_streak % REWARD_EVERY) / REWARD_EVERY) * 100));
+
   return (
     // Phones: one column. Tablet and desktop: two columns.
     <div className="grid gap-4 sm:gap-6 md:grid-cols-2">
@@ -165,6 +175,10 @@ function DashboardContent({ learner, streak }: { learner: Learner; streak: Strea
         </div>
         <p className="mt-3 text-sm text-muted">{streakMessage(streak.current_streak)}</p>
 
+        <div className="mt-5">
+          <StreakBar streak={streak.current_streak} />
+        </div>
+
         <h3 className="mt-6 flex items-baseline justify-between font-semibold">
           This week
           <span className="text-sm font-normal text-muted">{daysThisWeek} of 7 days</span>
@@ -205,6 +219,37 @@ function DashboardContent({ learner, streak }: { learner: Learner; streak: Strea
           </div>
         </dl>
 
+        {/* ---------- Monthly rewards ---------- */}
+        <div className="mt-4 rounded-2xl border-[2.5px] border-line bg-sun/30 p-4">
+          <div className="flex items-center justify-between gap-2">
+            <h3 className="font-semibold">🏅 Monthly badges</h3>
+            <span className="text-2xl font-bold">{rewards}</span>
+          </div>
+          {rewards > 0 && (
+            <p className="mt-1 text-xl tracking-wider" aria-hidden="true">
+              {"🏅".repeat(Math.min(rewards, 10))}
+              {rewards > 10 && <span className="text-sm text-muted"> +{rewards - 10}</span>}
+            </p>
+          )}
+          <p className="mt-2 text-sm text-muted">
+            {earnedToday
+              ? "🎉 A full month in a row! You just earned a new badge."
+              : `Keep your streak for ${REWARD_EVERY} days in a row to earn a badge. ${daysToNextReward(
+                  streak.current_streak,
+                )} days to go!`}
+          </p>
+          <div
+            role="progressbar"
+            aria-label="Progress to your next monthly badge"
+            aria-valuemin={0}
+            aria-valuemax={REWARD_EVERY}
+            aria-valuenow={earnedToday ? REWARD_EVERY : streak.current_streak % REWARD_EVERY}
+            className="mt-2 h-3 overflow-hidden rounded-full border-[2.5px] border-line bg-white"
+          >
+            <div className="h-full rounded-full bg-orange" style={{ width: `${rewardPercent}%` }} />
+          </div>
+        </div>
+
         <div className="mt-4 rounded-2xl border-[2.5px] border-dashed border-line/50 p-4">
           <p className="font-semibold">🗣️ Lessons are coming soon</p>
           <p className="mt-1 text-sm text-muted">
@@ -213,6 +258,8 @@ function DashboardContent({ learner, streak }: { learner: Learner; streak: Strea
         </div>
         <p className="mt-4 truncate text-sm text-muted">Logged in as {learner.email}</p>
       </section>
+
+      <FriendsCard hasUsername={Boolean(learner.username)} />
     </div>
   );
 }

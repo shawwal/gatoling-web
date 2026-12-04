@@ -22,6 +22,7 @@ create unique index if not exists profiles_username_key on public.profiles (user
 
 -- User hanya boleh mengubah kolom-kolom ini (bukan id / created_at)
 revoke update on public.profiles from authenticated;
+grant select on public.profiles to authenticated;
 grant update (full_name, username, avatar_url, timezone) on public.profiles to authenticated;
 
 -- ---------------------------------------------------------------------
